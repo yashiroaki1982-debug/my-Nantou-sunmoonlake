@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>兩欄式旅遊介紹</title>
+    <style>
+        /* 全域樣式 */
+        html {
+            scroll-behavior: smooth; /* 讓回到頂端有平滑捲動效果 */
+        }
+        body {
+            font-family: "Microsoft JhengHei", sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f5f5f5;
+        }
+
+        /* 導覽列 */
+        nav {
+            width: 100%;
+            background-color: #333;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            cursor: pointer;
+        }
+        nav a:hover {
+            color: #4a90e2;
+        }
+
+        /* 全寬橫幅標題列 */
+        .banner {
+            width: 100%;
+            background-color: #4a90e2;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* 主要內容容器 */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        /* 兩欄式佈局 (40% : 60%) */
+        .main-content {
+            display: flex;
+            width: 100%;
+            align-items: flex-start;
+        }
+
+        /* 左欄 40% */
+        .left-col {
+            width: 40%;
+            padding-right: 20px;
+            box-sizing: border-box;
+        }
+
+        /* 右欄 60% */
+        .right-col {
+            width: 60%;
+            padding-left: 20px;
+            box-sizing: border-box;
+            text-align: left;
+        }
+
+        .left-col img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .scenery-title {
+            color: #ff0000;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .description {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        /* 按鍵樣式 */
+        .btn {
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-more { background-color: #ff0000; color: white; }
+        .btn-more:hover { background-color: #cc0000; }
+
+        .btn-back { background-color: #777; color: white; margin-top: 10px; }
+        .btn-back:hover { background-color: #555; }
+
+        .btn-contact { background-color: #28a745; color: white; }
+        .btn-contact:hover { background-color: #218838; }
+
+        /* 隱藏資訊區塊 */
+        #more-info {
+            display: none;
+            margin-top: 15px;
+            padding: 10px;
+            background: #fff5f5;
+            border-left: 4px solid #ff0000;
+        }
+
+        footer {
+            width: 100%;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #ddd;
+            background: #fff;
+        }
+    </style>
+</head>
+<body id="top"> <!-- 錨點 ID -->
+
+    <nav>
+        <a href="#top">首頁</a> | 
+        <a href="#scenery">景點介紹</a> | 
+        <a href="#contact">聯絡我們</a>
+    </nav>
+
+    <header class="banner">兩欄式旅遊介紹</header>
+
+    <div class="container" id="scenery">
+        <div class="main-content">
+            <div class="left-col">
+                <img src="https://shoplineimg.com/media/6604375ab8fb83002327eb20/original.webp?source_format=jpg" alt="景點圖片">
+            </div>
+
+            <div class="right-col">
+                <h2 class="scenery-title">日月潭</h2>
+                <p class="description">日月潭位於台灣南投縣魚池鄉，是台灣必游景點之一。</p>
+                
+                <!-- 展開按鈕 -->
+                <button id="learnMoreBtn" class="btn btn-more" onclick="showContent()">了解更多</button>
+                
+                <!-- 隱藏資訊與收合按鈕 -->
+                <div id="more-info">
+                    <p>日月潭名產有紅茶、茶葉蛋等豐富美食，等你到這來探索。</p>
+                    <button class="btn btn-back" onclick="hideContent()">返回鍵 (收合)</button>
+                </div>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+
+        <div id="contact">
+            <p>聯絡資訊：02-1234-5678 | 交通資訊：南投縣魚池鄉</p>
+            <button class="btn btn-contact" onclick="alert('聯絡訊息已發送')">聯絡我們</button>
+            
+            <!-- 頁尾返回頁首鍵 -->
+            <button class="btn btn-back" onclick="scrollToTop()">返回鍵 (回頂端)</button>
+        </div>
+    </div>
+
+    <footer>
+        版權文字 ©2026 | Email: service@example.com
+    </footer>
+
+    <script>
+        // 功能 1：顯示內容
+        function showContent() {
+            document.getElementById('more-info').style.display = 'block';
+            document.getElementById('learnMoreBtn').style.display = 'none';
+        }
+
+        // 功能 2：隱藏內容 (收合)
+        function hideContent() {
+            document.getElementById('more-info').style.display = 'none';
+            document.getElementById('learnMoreBtn').style.display = 'inline-block';
+        }
+
+        // 功能 3：平滑捲動回頁首
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+</body>
+</html>
